@@ -12,11 +12,14 @@ local B64
 for i = 1, #SRC do
     local sep = if SRC[i]:find("?", 1, true) then "&v=" else "?v="
     local ok, body = pcall(function() return game:HttpGet(SRC[i] .. sep .. stamp) end)
-    -- an offline host answers with an HTML error page; that must not be decoded
-    if ok and type(body) == "string" and #body > 1024
-        and not string.find(body, "<html", 1, true) then
-        B64 = body
-        break
+    -- a dead or rate-limited host answers with HTML or a short error page; only a
+    -- long, pure-base64 body is a real payload
+    if ok and type(body) == "string" then
+        local clean = (body:gsub("%s+$", ""))
+        if #clean > 1024 and #clean % 4 == 0 and clean:match("^[%w+/=]+$") then
+            B64 = clean
+            break
+        end
     end
 end
 assert(B64, "khong tai duoc pack tu " .. tostring(#SRC) .. " nguon")
