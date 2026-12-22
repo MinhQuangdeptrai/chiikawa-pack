@@ -1,8 +1,8 @@
 -- auto_all loader: xor+base64.  doi key => chay lai pack_chiikawa.py
 local KEY = { 0x9E, 0x37, 0x79, 0xB4, 0x51, 0x2C, 0xE3, 0x08 }
 local SRC = {
-    "https://cdn.jsdelivr.net/gh/MinhQuangdeptrai/chiikawa-pack@main/auto_all.pack",
     "https://raw.githubusercontent.com/MinhQuangdeptrai/chiikawa-pack/main/auto_all.pack",
+    "https://cdn.jsdelivr.net/gh/MinhQuangdeptrai/chiikawa-pack@main/auto_all.pack",
     "https://cdn.statically.io/gh/MinhQuangdeptrai/chiikawa-pack/main/auto_all.pack",
 }
 
