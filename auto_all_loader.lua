@@ -22,7 +22,8 @@ end
 local function fetchUrl(url)
     local body = viaRequest(url)
     if type(body) == "string" and #body > 0 then return body end
-    local ok, res = pcall(function() return game:HttpGet(url, true) end)
+    -- one argument only: some executors define HttpGet(self, url) and throw on extras
+    local ok, res = pcall(function() return game:HttpGet(url) end)
     if ok and type(res) == "string" then return res end
     return nil
 end
